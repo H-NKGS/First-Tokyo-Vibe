@@ -92,9 +92,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .m-frame{position:relative;flex:none;width:min(100%,(100vh - var(--hd) - 24px)*2);aspect-ratio:2/1;transform-origin:94% 22%;will-change:transform}
 .m-frame{overflow:hidden;background:var(--paper)}
 /* 생성 지도를 실제 지형에 맞춘 보정값(물 영역 IoU 0.763→0.86) */
-.m-frame>img{position:absolute;inset:0;width:100%;height:100%;transform:translate(.26%,1.042%) scale(1.01)}
-.m-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.m-lines line{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 4;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .35s}
+.m-frame>img{position:absolute;inset:0;width:100%;height:100%}
+.m-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 1px var(--paper)) drop-shadow(0 0 1px var(--paper))}
+.m-lines line{stroke:var(--shu);stroke-width:2;stroke-dasharray:4 4;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .35s}
 .m-lines line.on{opacity:1}
 .dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--shu);box-shadow:0 0 0 3px var(--paper);opacity:0;transition:opacity .3s}
 .dot.on{opacity:1}
@@ -252,16 +252,16 @@ dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1)}
 <section id="map" aria-label="지도: 다섯 날, 열 개의 도장">
   <div class="m-stick">
     <div class="m-view"><div class="m-frame" id="frame">
-      <img src="assets/img/map.webp" width="1774" height="887" alt="실제 도쿄 지형(도쿄만, 매립지, 강)을 리소 인쇄풍으로 다시 그린 지도" loading="lazy">
+      <img src="assets/img/map.webp" width="2400" height="1200" alt="실제 도쿄 지형(도쿄만, 매립지, 강)과 실제 도로망을 리소 인쇄풍으로 그린 지도" loading="lazy">
       <svg class="m-lines" id="lines" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div></div>
     <div class="m-copy">
       <p class="kick" id="mKick">Landing · NRT 19:00</p>
       <h2>다섯 날,<br>열 개의 도장.</h2>
-      <p>실제 도쿄 지형을 리소 인쇄처럼 다시 그렸어요. 빨간 점이 실제 위치예요. 도장을 누르면 그날 이야기가 열려요.</p>
+      <p>실제 도쿄 지형과 도로를 리소 인쇄처럼 찍었어요. 빨간 점이 실제 위치예요. 도장을 누르면 그날 이야기가 열려요.</p>
       <div class="m-day" id="mDay"><i></i><span>DAY 1 · 12.16 수</span></div>
     </div>
-    <p class="m-credit">지형 © OpenStreetMap 기여자</p>
+    <p class="m-credit">지형·도로 © OpenStreetMap 기여자</p>
   </div>
 </section>
 
@@ -293,7 +293,7 @@ dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1)}
 
 <footer>
   <b>First Tokyo Vibe</b> · 2026.12.16 ~ 12.20 혼자 떠난 첫 도쿄.<br>
-  지도: © OpenStreetMap 기여자(ODbL), OpenMapTiles·OpenFreeMap 렌더를 바탕으로 다시 그림 · 일러스트: ChatGPT로 생성 · 서체: Jost, DM Mono, Pretendard(OFL)<br>
+  지도: © OpenStreetMap 기여자(ODbL), OpenMapTiles·OpenFreeMap. 지형은 다시 그리고, 도로는 실제 데이터 그대로 · 일러스트: ChatGPT로 생성 · 서체: Jost, DM Mono, Pretendard(OFL)<br>
   원본 사진과 녹음은 올리지 않아요. 숙소 위치는 다녀와서 공개해요. · <a href="https://github.com/H-NKGS/First-Tokyo-Vibe">GitHub</a>
 </footer>
 
