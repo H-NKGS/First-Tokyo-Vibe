@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FIRST-TOKYO Vibe. · 2026.12.16 ~ 12.20</title>
+<meta name="description" content="혼자 떠난 첫 도쿄, 닷새를 지도 위에 담았습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+@font-face{font-family:heroAnton;src:url(assets/fonts/Anton-Latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:homeNexen;src:url(assets/fonts/NEXEN-TIRE-Bold-web-fixed.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  --navy:#0F1B2D; --navy-2:#16263C; --navy-line:#243650;
+  --paper:#F3F4F6; --surface:#fff; --ink:#111827; --muted:#5B6472; --line:#E5E7EB;
+  --blue:#2F63E8; --info:#F2F7FA; --info-line:#E1EBF1; --lime:#D0F988;
+  --r-card:24px; --r-pill:999px;
+  --sans:"Wanted Sans Variable","Wanted Sans",-apple-system,"Apple SD Gothic Neo",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100svh;min-height:640px;background:var(--navy);color:#fff;overflow:hidden}
+.topbar{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;z-index:5}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.02em}
+.mark i{width:34px;height:34px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:700}
+.menu{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.06em}
+.menu b{display:block;width:18px;height:2px;background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff}
+.wordmark{position:absolute;left:0;right:0;top:66px;z-index:3;pointer-events:none;margin:0;padding:0 22px;
+  font-family:heroAnton,Impact,sans-serif;font-weight:400;font-size:21.3vw;line-height:.86;letter-spacing:-.005em;
+  text-align:left;color:#fff;white-space:nowrap}
+.mapwrap{position:absolute;inset:0;z-index:1}
+.mapwrap svg{width:100%;height:100%;display:block}
+.vibe{position:absolute;right:32px;bottom:40px;z-index:4;width:min(380px,40vw)}
+.kicker{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.8);margin-bottom:10px}
+.kicker:before{content:"";width:18px;height:3px;background:var(--lime);border-radius:2px}
+.vibe h2{margin:0;font-family:heroAnton,Impact,sans-serif;font-weight:400;font-size:clamp(48px,6vw,84px);line-height:.95}
+.vibe p{margin:12px 0 22px;font-size:16px;font-weight:600;line-height:1.6}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 28px;border-radius:var(--r-pill);font-size:14px;font-weight:600;letter-spacing:.08em}
+.pill.solid{background:#fff;color:var(--navy)}
+.pill.ghost{border:1.5px solid rgba(255,255,255,.85);color:#fff}
+.legend{position:absolute;left:24px;bottom:40px;z-index:4;display:flex;gap:14px;font-size:12px;color:rgba(255,255,255,.75)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .dot{width:10px;height:10px;border-radius:50%;background:#fff}
+.legend .dot.on{background:var(--lime)}
+.legend .dash{width:18px;border-top:2px dashed rgba(255,255,255,.8)}
+.swipe{display:none}
+
+/* map styling */
+.m-water{fill:#14243A}
+.m-river{fill:none;stroke:#1C3150;stroke-width:9;stroke-linecap:round}
+.m-ring{fill:none;stroke:var(--navy-line);stroke-width:1.2;stroke-dasharray:2 6}
+.m-park{fill:url(#dots)}
+.m-line{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2.2}
+.m-yama{fill:none;stroke:rgba(255,255,255,.55);stroke-width:3}
+.m-route{fill:none;stroke:#fff;stroke-width:2.6;stroke-dasharray:7 7;stroke-linecap:round}
+.m-route.done{stroke:var(--lime);stroke-dasharray:none;stroke-width:3.4}
+.m-deco{fill:none;stroke:rgba(255,255,255,.5);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.m-label{fill:rgba(255,255,255,.38);font:600 11px var(--sans);letter-spacing:.18em}
+.m-label.jp{letter-spacing:.3em}
+.pin{cursor:pointer}
+.pin circle.face{fill:#fff;stroke:var(--navy);stroke-width:2}
+.pin.done circle.face{fill:var(--lime)}
+.pin.next circle.ring{fill:none;stroke:var(--lime);stroke-width:2;animation:pulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.pin path,.pin .ic{fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pin text.ic-t{fill:var(--navy);font:700 20px var(--sans);stroke:none}
+.pin .lbl{fill:#fff;font:700 15px var(--sans);paint-order:stroke;stroke:var(--navy);stroke-width:5px;stroke-linejoin:round}
+.pin .day{fill:var(--lime);font:700 11px var(--sans);letter-spacing:.06em;paint-order:stroke;stroke:var(--navy);stroke-width:4px}
+.pin:hover circle.face,.pin:focus-visible circle.face{stroke:var(--lime);stroke-width:3}
+.pin:focus{outline:none}
+@media (prefers-reduced-motion:reduce){.pin.next circle.ring{animation:none}}
+
+/* popover */
+.pop{position:absolute;z-index:6;width:280px;background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;transform:translateY(6px);pointer-events:none;transition:.18s ease}
+.pop.show{opacity:1;transform:none;pointer-events:auto}
+.pop img{width:100%;height:150px;object-fit:cover;display:block;background:var(--line)}
+.pop .ph{height:96px;background:var(--paper);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted)}
+.pop .ph:before{content:"";width:26px;height:26px;border-radius:50%;border:1.5px dashed #C7CDD6}
+.pop .bd{padding:14px 16px 16px}
+.pop .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pop h4{margin:0;font-size:16px}
+.pop .chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:var(--r-pill);background:var(--paper);color:var(--muted);white-space:nowrap}
+.pop p{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+
+/* ---------- SECTIONS ---------- */
+main{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:72px 0 8px}
+.eyebrow{font-size:14px;color:var(--muted);margin:0 0 8px}
+.title{margin:0 0 8px;font-family:homeNexen,var(--sans);font-weight:700;font-size:clamp(26px,3vw,36px);line-height:1.3;letter-spacing:-.01em}
+.title em{font-style:normal}
+.title .hl{background:linear-gradient(transparent 62%,var(--lime) 62%,var(--lime) 92%,transparent 92%)}
+.sub{margin:0 0 24px;font-size:15px;color:var(--muted)}
+
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:12px}
+.card{background:var(--surface);border-radius:var(--r-card);padding:20px 22px;position:relative}
+.card.dark{background:var(--navy);color:#fff}
+.card .lab{font-size:13px;color:var(--muted)}
+.card.dark .lab{color:rgba(255,255,255,.7)}
+.card .num{margin-top:10px;font-family:heroAnton,var(--sans);font-size:44px;line-height:1;letter-spacing:.01em}
+.card .num small{font-family:var(--sans);font-size:15px;font-weight:600;margin-left:4px}
+.card .note{margin-top:10px;font-size:13px;color:var(--muted)}
+.card.dark .note{color:rgba(255,255,255,.7)}
+.arrow{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:14px}
+.card.dark .arrow{background:rgba(255,255,255,.12)}
+.state{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--paper);color:var(--muted)}
+.state.rec{background:var(--lime);color:var(--ink)}
+.state.done{background:var(--ink);color:#fff}
+
+.days{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.day{scroll-snap-align:start;min-height:250px;display:flex;flex-direction:column}
+.day .top{display:flex;justify-content:space-between;align-items:center}
+.day .dn{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.04em}
+.day.dark .dn{color:var(--lime)}
+.day h3{margin:14px 0 10px;font-family:homeNexen,var(--sans);font-size:21px;line-height:1.35}
+.day ol{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.75;color:var(--muted)}
+.day.dark ol{color:rgba(255,255,255,.75)}
+.day ol li:before{content:"· "}
+.day .wx{margin-top:auto;padding-top:14px;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.day.dark .wx{color:rgba(255,255,255,.6)}
+.today{font-weight:800;letter-spacing:.08em;font-size:12px;background:linear-gradient(transparent 55%,var(--lime) 55%)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{height:38px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--ink)}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.spins{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.spin{min-height:170px;display:flex;flex-direction:column}
+.spin .q{font-size:13px;color:var(--muted)}
+.spin h4{margin:10px 0 0;font-size:18px;line-height:1.4}
+.spin .empty{margin-top:auto;padding-top:16px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.spin .empty:before{content:"";width:28px;height:28px;border-radius:50%;border:1.5px dashed #C7CDD6}
+.spin.dark .q,.spin.dark .empty{color:rgba(255,255,255,.7)}
+.spin.dark .empty:before{border-color:rgba(255,255,255,.35)}
+
+footer{max-width:1200px;margin:64px auto 0;padding:28px 24px 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+
+/* ---------- MOBILE ---------- */
+@media (max-width:760px){
+  .hero{height:auto;min-height:0;padding-bottom:28px}
+  .wordmark{position:relative;top:auto;padding:78px 14px 0;font-size:36vw;line-height:.84;text-align:left;white-space:normal}
+  .wordmark span{display:block}
+  .mapwrap{position:relative;inset:auto;height:560px;overflow-x:auto;overflow-y:hidden;margin-top:-170px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .mapwrap::-webkit-scrollbar{display:none}
+  .mapwrap svg{width:1100px;height:560px}
+  .swipe{display:block;text-align:center;font-size:12px;color:rgba(255,255,255,.6);margin:6px 0 0}
+  .legend{position:static;justify-content:center;margin:10px 0 0}
+  .vibe{position:static;width:auto;padding:24px 16px 0}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats .card:first-child,.stats .card:last-child{grid-column:1/-1}
+  .days{grid-template-columns:repeat(5,78%)}
+  .spins{grid-template-columns:1fr}
+  main{padding:0 16px}
+  section{padding-top:56px}
+  .pop{width:260px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="topbar">
+    <div class="mark"><i>初</i>First-Tokyo-Vibe</div>
+    <div class="menu">MENU <b></b></div>
+  </div>
+
+  <h1 class="wordmark"><span>FIRST-</span><span>TOKYO</span></h1>
+
+  <div class="mapwrap" id="mapwrap">
+    <svg id="map" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-label="도쿄 일정 지도">
+      <defs>
+        <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="rgba(255,255,255,.22)"/></pattern>
+      </defs>
+      <rect width="1600" height="1000" fill="#0F1B2D"/>
+      <g id="world" transform="translate(150,215) scale(.8)">
+        <!-- water -->
+        <path class="m-water" d="M820,1000 C900,880 970,790 1070,760 C1190,725 1290,770 1370,850 C1430,905 1470,960 1490,1000 Z"/>
+        <path class="m-river" d="M40,700 C200,720 330,780 440,850 C520,900 580,950 640,1000"/>
+        <path class="m-river" d="M1000,110 C1010,230 1040,300 1020,400 C1000,480 1030,560 1020,640 C1015,700 1040,740 1060,770"/>
+        <!-- ring roads -->
+        <ellipse class="m-ring" cx="820" cy="500" rx="300" ry="290"/>
+        <ellipse class="m-ring" cx="820" cy="520" rx="400" ry="360"/>
+        <!-- parks -->
+        <path class="m-park" d="M820,455 c22,-20 58,-18 70,6 c12,26 -8,52 -38,52 c-30,0 -54,-34 -32,-58Z"/>
+        <path class="m-park" d="M670,505 c18,-14 44,-8 48,14 c4,22 -18,36 -38,30 c-18,-6 -24,-30 -10,-44Z"/>
+        <path class="m-park" d="M880,280 c16,-12 40,-8 44,10 c4,20 -16,30 -32,26 c-18,-4 -24,-24 -12,-36Z"/>
+        <path class="m-park" d="M190,430 c20,-16 52,-12 58,10 c6,24 -18,40 -42,34 c-22,-6 -30,-28 -16,-44Z"/>
+        <!-- rail -->
+        <path class="m-yama" d="M700,460 C695,385 702,322 736,296 C790,256 850,236 886,246 C916,262 932,292 935,332 C942,372 948,412 945,452 C942,502 934,542 914,572 C894,612 880,652 850,667 C810,682 770,662 740,622 C716,592 704,532 700,460 Z"/>
+        <path class="m-line" d="M700,460 C600,470 480,485 380,505 C320,520 280,540 250,560"/>
+        <path class="m-line" d="M722,586 C680,640 632,690 590,730 C575,748 560,770 548,790"/>
+        <path class="m-line" d="M932,318 C1050,300 1170,292 1270,286"/>
+        <path class="m-line" d="M1312,282 C1380,276 1430,262 1470,250"/>
+        <path class="m-deco" d="M1280,272 l12,22 M1294,272 l12,22"/>
+        <!-- routes (plan = dashed, recorded = lime) -->
+        <path class="m-route" d="M1470,250 C1380,262 1312,282 1290,284 C1170,292 1050,300 935,330 C940,400 942,470 914,530 C850,520 760,480 700,460"/>
+        <path class="m-route" d="M700,460 C704,530 712,575 722,586 C680,640 632,690 590,730 C575,748 560,770 548,800"/>
+        <path class="m-route" d="M548,800 C640,770 700,720 760,690 C830,650 880,600 912,530"/>
+        <path class="m-route" d="M700,460 C600,470 480,485 380,505 C320,520 270,530 236,492"/>
+        <!-- landmarks -->
+        <g class="m-deco" transform="translate(140,260)"><path d="M-80,34 L0,-40 L80,34 M-24,-14 L-12,-4 L-3,-13 L7,-3 L15,-12 L24,-14"/></g>
+        <g class="m-deco" transform="translate(866,618)"><path d="M0,-66 L-15,0 M0,-66 L15,0 M-11,-20 H11 M-7,-40 H7 M-16,0 H16 M0,-78 V-66"/></g>
+        <g class="m-deco" transform="translate(1086,340)"><path d="M0,-96 V0 M-7,0 L0,-60 L7,0 M-6,-64 H6 M-4,-72 H4"/></g>
+        <g class="m-deco" transform="translate(628,430)"><path d="M0,0 V-44 H11 V0 M15,0 V-60 H26 V0 M30,0 V-34 H39 V0"/></g>
+        <g class="m-deco" transform="translate(178,470)"><path d="M-15,-12 H15 M-17,-17 Q0,-21 17,-17 M-10,-12 V13 M10,-12 V13 M-12,-5 H12"/></g>
+        <g class="m-deco" transform="translate(1180,880)"><path d="M0,0 q10,-8 20,0 t20,0 M30,22 q10,-8 20,0 t20,0 M-40,30 q10,-8 20,0 t20,0"/></g>
+        <!-- texture labels -->
+        <text class="m-label" x="140" y="320" text-anchor="middle">FUJI ≈ 80KM</text>
+        <text class="m-label" x="760" y="380">YAMANOTE</text>
+        <text class="m-label" x="430" y="478">KEIO LINE</text>
+        <text class="m-label" x="1130" y="318">KEISEI SKYLINER</text>
+        <text class="m-label" x="1282" y="318" text-anchor="middle">≈ 60KM</text>
+        <text class="m-label" x="1140" y="840">TOKYO BAY</text>
+        <text class="m-label" x="300" y="760" transform="rotate(22 300 760)">TAMA RIVER</text>
+        <text class="m-label" x="1046" y="470" transform="rotate(84 1046 470)">SUMIDA</text>
+        <text class="m-label" x="666" y="612">SHIBUYA</text>
+        <text class="m-label" x="742" y="282">IKEBUKURO</text>
+        <text class="m-label" x="836" y="706">SHINAGAWA</text>
+        <text class="m-label jp" x="842" y="530">皇居</text>
+        <g id="pins"></g>
+      </g>
+    </svg>
+  </div>
+  <p class="swipe">← 지도를 밀어서 보세요 →</p>
+
+  <div class="legend">
+    <span><i class="dash"></i>계획한 길</span>
+    <span><i class="dot on"></i>다녀온 곳</span>
+    <span><i class="dot"></i>갈 곳</span>
+  </div>
+
+  <div class="vibe">
+    <div class="kicker">2026.12.16 ~ 12.20</div>
+    <h2>Vibe.</h2>
+    <p>혼자 떠난 첫 도쿄의 닷새,<br>지도 위에 차곡차곡 담았습니다.</p>
+    <div class="pills">
+      <a class="pill solid" href="#days">EXPLORE</a>
+      <a class="pill ghost" href="#days">DAY 1.</a>
+    </div>
+  </div>
+
+  <div class="pop" id="pop"><img alt=""><div class="ph">다녀오면 여기에 사진이 붙어요</div><div class="bd"><div class="row"><h4></h4><span class="chip"></span></div><p></p></div></div>
+</header>
+
+<main>
+  <section>
+    <p class="eyebrow">FIRST-TOKYO에서는</p>
+    <h2 class="title">닷새를, <span class="hl">지도 한 장</span>에.</h2>
+    <p class="sub">계획한 길은 점선, 다녀온 곳은 연두로 바뀌어요.</p>
+    <div class="stats">
+      <div class="card dark"><span class="arrow">→</span><div class="lab">출발까지</div><div class="num" id="dday">D-5</div><div class="note">12.16 (수) 16:40 인천 출발</div></div>
+      <div class="card"><div class="lab">핀으로 찍은 곳</div><div class="num">8<small>곳</small></div><div class="note"><span class="state">예정</span></div></div>
+      <div class="card"><div class="lab">묵는 곳</div><div class="num">3<small>곳</small></div><div class="note">신주쿠 2 · 캡슐 1 · 우에노 1박</div></div>
+      <div class="card"><div class="lab">남긴 기록</div><div class="num">0<small>개</small></div><div class="note">사진 · 녹음 · 한 줄</div></div>
+    </div>
+  </section>
+
+  <section id="days">
+    <p class="eyebrow">하루씩 보면</p>
+    <h2 class="title">다섯 <em>장면</em>.</h2>
+    <p class="sub">다녀온 날부터 사진과 한 줄이 붙어요.</p>
+    <div class="days">
+      <article class="card day dark"><div class="top"><span class="dn">DAY 1 · 12.16 수</span><span class="state rec">다음</span></div>
+        <h3>도착, 그리고<br>신주쿠의 밤</h3>
+        <ol><li>19:00 나리타 도착</li><li>N'EX로 신주쿠</li><li>아부라소바 한 그릇</li></ol>
+        <div class="wx">맑은 뒤 흐림 · 1~11℃</div></article>
+      <article class="card day"><div class="top"><span class="dn">DAY 2 · 12.17 목</span><span class="state">예정</span></div>
+        <h3>자유가오카에서<br>긴자의 한 잔까지</h3>
+        <ol><li>야마모토 햄버그</li><li>VW 세타가야 구경</li><li>스시노미도리</li><li>바 하이파이브</li></ol>
+        <div class="wx">비 80% · 5~10℃</div></article>
+      <article class="card day"><div class="top"><span class="dn">DAY 3 · 12.18 금</span><span class="state">예정</span></div>
+        <h3>진다이지와 온천,<br>골든가이</h3>
+        <ol><li>진다이지 소바 유스이</li><li>유모리노사토</li><li>골든가이 1~2곳</li><li>캡슐에서 하룻밤</li></ol>
+        <div class="wx">흐린 뒤 비 50% · 7~16℃</div></article>
+      <article class="card day"><div class="top"><span class="dn">DAY 4 · 12.19 토</span><span class="state">예정</span></div>
+        <h3>우에노와<br>아키하바라</h3>
+        <ol><li>아메요코 골목</li><li>요도바시 아키바</li><li>로스트비프 오노</li></ol>
+        <div class="wx">흐림 · 7~12℃</div></article>
+      <article class="card day"><div class="top"><span class="dn">DAY 5 · 12.20 일</span><span class="state">예정</span></div>
+        <h3>다시,<br>나리타</h3>
+        <ol><li>스카이라이너</li><li>12:50 나리타 출발</li></ol>
+        <div class="wx">흐린 뒤 비 90% · 6~10℃</div></article>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">일정 밖의 이야기</p>
+    <h2 class="title">스핀오프.</h2>
+    <p class="sub">현장에서는 사진 한 장, 한 줄만. 정리는 밤에.</p>
+    <div class="chips">
+      <button class="on">전체</button><button>비 오는 도쿄</button><button>오늘의 한 잔</button><button>목욕 기록</button><button>혼밥 일지</button><button>편의점 한 끼</button><button>번역앱 대화</button><button>밤의 녹음</button><button>세컨드 도쿄</button>
+    </div>
+    <div class="spins">
+      <article class="card spin dark"><span class="q">밤의 녹음</span><h4>숙소에서 남기는<br>3분짜리 하루</h4><div class="empty">12.16 밤에 첫 녹음</div></article>
+      <article class="card spin"><span class="q">비 오는 도쿄</span><h4>닷새 중 나흘이 비 예보.<br>우산 아래의 도쿄</h4><div class="empty">아직 기록 없음</div></article>
+      <article class="card spin"><span class="q">오늘의 한 잔</span><h4>하이파이브부터<br>자판기 커피까지</h4><div class="empty">아직 기록 없음</div></article>
+    </div>
+  </section>
+</main>
+
+<footer><span>FIRST-TOKYO Vibe. · HWAN NAMKOUNG</span><span>2026.12.16 ~ 12.20</span></footer>
+
+<script>
+const ICON={
+  plane:'<path d="M-11,1 L11,-8 L4,10 L0,2 Z M0,2 L11,-8"/>',
+  bed:'<path d="M-11,7 V-7 M-11,2 H11 V7 M-1,-3 H8 a3,3 0 0 1 3,3 V2"/><circle class="ic" cx="-6" cy="-3" r="2.6"/>',
+  burger:'<path d="M-10,-1 A10,8 0 0 1 10,-1 Z M-11,3.5 H11 M-9,8 H9"/>',
+  car:'<path d="M-12,4 V-1 L-8,-6 H8 L12,-1 V4 Z M-12,-1 H12"/><circle class="ic" cx="-6" cy="5" r="2.4"/><circle class="ic" cx="6" cy="5" r="2.4"/>',
+  glass:'<path d="M-9,-8 H9 L0,2 Z M0,2 V9 M-5,9 H5 M4,-12 L1,-6"/>',
+  onsen:'<text class="ic-t" x="0" y="7" text-anchor="middle">♨</text>',
+  lantern:'<path d="M-6,-10 H6 M-6,10 H6 M0,-12 V-10 M-7,-7 C-11,-3 -11,3 -7,7 H7 C11,3 11,-3 7,-7 Z M-9,0 H9"/>',
+  mac:'<path d="M-10,-5 H10 a2,2 0 0 1 2,2 V3 a2,2 0 0 1 -2,2 H-10 a2,2 0 0 1 -2,-2 V-3 a2,2 0 0 1 2,-2 Z M-3,1 H3"/>'
+};
+const PINS=[
+  {x:1470,y:250,ic:'plane',name:'나리타',days:'D1 · D5',lx:0,ly:-48,anchor:'middle',img:null,note:'19:00 도착, 마지막 날 12:50 출발. 스카이라이너로 우에노와 이어져요.',next:true},
+  {x:700,y:460,ic:'bed',name:'신주쿠',days:'D1–D3',lx:-34,ly:6,anchor:'end',img:'shinjuku',note:'베이스캠프. 니시신주쿠 2박, 캡슐 1박. 첫날 밤 아부라소바, 셋째 날 밤 골든가이.'},
+  {x:912,y:530,ic:'glass',name:'긴자',days:'D2',lx:34,ly:6,anchor:'start',img:'ginza',note:'스시노미도리로 저녁, 바 하이파이브에서 한 잔.'},
+  {x:590,y:730,ic:'burger',name:'자유가오카',days:'D2',lx:-34,ly:6,anchor:'end',img:'jiyugaoka',note:'비 오는 목요일 점심. 야마모토 햄버그.'},
+  {x:548,y:800,ic:'car',name:'VW 세타가야',days:'D2',lx:34,ly:20,anchor:'start',img:'setagaya',note:'간파치 도로변의 유리 전시장. 오야마다이역 도보 10분.'},
+  {x:236,y:492,ic:'onsen',name:'진다이지·온천',days:'D3',lx:0,ly:-48,anchor:'middle',img:'yumori',note:'진다이지 소바, 그리고 검은 온천 유모리노사토. 셔틀 막차 21:45.'},
+  {x:932,y:318,ic:'lantern',name:'우에노',days:'D4',lx:34,ly:-2,anchor:'start',img:'ueno',note:'아메요코 골목. 마지막 밤은 게이세이 우에노역 앞.'},
+  {x:948,y:408,ic:'mac',name:'아키하바라',days:'D4',lx:34,ly:8,anchor:'start',img:'akiba',note:'요도바시 아키바에서 맥미니 구경, 저녁은 로스트비프 오노.'}
+];
+const NS='http://www.w3.org/2000/svg', g=document.getElementById('pins');
+PINS.forEach((p,i)=>{
+  const el=document.createElementNS(NS,'g');
+  el.setAttribute('class','pin'+(p.next?' next':'')+(p.done?' done':''));
+  el.setAttribute('transform',`translate(${p.x},${p.y})`);
+  el.setAttribute('tabindex','0');
+  el.innerHTML=(p.next?'<circle class="ring" r="22"/>':'')+'<circle class="face" r="22"/>'+ICON[p.ic]+
+    `<text class="lbl" x="${p.lx}" y="${p.ly}" text-anchor="${p.anchor}">${p.name}</text>`+
+    `<text class="day" x="${p.lx}" y="${p.ly+16}" text-anchor="${p.anchor}">${p.days}</text>`;
+  el.addEventListener('click',e=>{e.stopPropagation();show(p,el)});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter')show(p,el)});
+  g.appendChild(el);
+});
+const pop=document.getElementById('pop'), hero=document.getElementById('top');
+function show(p,el){
+  const img=pop.querySelector('img');
+  // 공개 저장소라 남의 사진은 넣지 않는다. 현장에서 찍은 사진만 p.photo로 붙인다.
+  const ph=pop.querySelector('.ph');
+  if(p.photo){img.src=p.photo;img.style.display='block';ph.style.display='none'}else{img.style.display='none';ph.style.display='flex'}
+  pop.querySelector('h4').textContent=p.name;
+  pop.querySelector('.chip').textContent=p.days+' · 예정';
+  pop.querySelector('p').textContent=p.note;
+  const r=el.getBoundingClientRect(), h=hero.getBoundingClientRect();
+  let left=r.left-h.left+r.width/2-140, top=r.top-h.top+r.height+10;
+  left=Math.max(12,Math.min(left,h.width-pop.offsetWidth-12));
+  if(top+330>h.height) top=r.top-h.top-330;
+  pop.style.left=left+'px'; pop.style.top=Math.max(12,top)+'px';
+  pop.classList.add('show');
+}
+document.addEventListener('click',()=>pop.classList.remove('show'));
+// D-day
+const dep=new Date('2026-12-16T00:00:00+09:00'), now=new Date();
+const dd=Math.ceil((dep-new Date(now.toDateString()))/864e5);
+document.getElementById('dday').textContent= dd>0?('D-'+dd): (dd===0?'D-DAY':'DAY '+(1-dd));
+// mobile: start map centered on Shinjuku~Ueno
+const mw=document.getElementById('mapwrap');
+if(matchMedia('(max-width:760px)').matches){ mw.scrollLeft=(1100-mw.clientWidth)/2+30; }
+</script>
+</body>
+</html>
