@@ -89,7 +89,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #map{position:relative;height:330vh}
 .m-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .m-view{position:absolute;left:0;right:0;top:var(--hd);bottom:0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
-.m-frame{position:relative;flex:none;width:min(100vw,(100vh - var(--hd) - 24px)*2);aspect-ratio:2/1;transform-origin:94% 22%;will-change:transform}
+.m-frame{position:relative;flex:none;width:min(100%,(100vh - var(--hd) - 24px)*2);aspect-ratio:2/1;transform-origin:94% 22%;will-change:transform}
 .m-frame{overflow:hidden;background:var(--paper)}
 /* 생성 지도를 실제 지형에 맞춘 보정값(물 영역 IoU 0.763→0.86) */
 .m-frame>img{position:absolute;inset:0;width:100%;height:100%;transform:translate(.26%,1.042%) scale(1.01)}
