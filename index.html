@@ -179,6 +179,13 @@ dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1)}
 .sh-body{padding:18px 26px 24px}
 .sh-close{position:absolute;right:12px;top:18px;width:36px;height:36px;border:1px solid var(--line);border-radius:2px;background:var(--paper);font-size:18px;line-height:1}
 
+/* 세로로 긴 태블릿: 지도는 휴대폰처럼 아래에 크게 두고 옆으로 넘김 */
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){
+  .m-copy{left:24px;right:24px;top:calc(var(--hd) + 16px);bottom:auto;width:auto}
+  .m-view{top:auto;bottom:0;height:62vh;height:62svh;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .m-view::-webkit-scrollbar{display:none}
+  .m-frame{width:auto;height:100%}
+}
 @media (max-width:760px){
   :root{--hd:56px}
   .nav a{padding:5px 9px;font-size:13px}
@@ -405,7 +412,7 @@ const bg=document.querySelector('.g-bg img'), gCopy=document.getElementById('gCo
 const plane=document.getElementById('plane'), trail=document.getElementById('trail'), trailMask=document.getElementById('trailMask'), fly=document.getElementById('gFly');
 const mKick=document.getElementById('mKick'), mDay=document.querySelector('#mDay span');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), seg=(p,a,b)=>cl((p-a)/(b-a)), ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-const isMob=()=>innerWidth<=760;
+const MOBQ=matchMedia('(max-width:760px), (min-width:761px) and (max-width:1100px) and (orientation:portrait)'), isMob=()=>MOBQ.matches;
 let TL=0;
 function layoutFlight(){
   const W=innerWidth,H=innerHeight; fly.setAttribute('viewBox',`0 0 ${W} ${H}`);
