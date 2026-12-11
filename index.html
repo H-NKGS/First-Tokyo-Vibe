@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav a:hover{background:var(--ink);color:var(--paper)}
 
 /* 1. 탑승구 */
-#gate{position:relative;height:270vh}
+#gate{position:relative;height:150vh}
 .g-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .g-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(var(--gz,1));transform-origin:72% 42%;will-change:transform}
 .g-fly{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -80,13 +80,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .g-cruise .km small{font-size:.28em;margin-left:.15em;letter-spacing:0}
 .g-cruise p{font-size:clamp(16px,2.4vh,21px);font-weight:600}
 .g-cruise img{width:84px;height:84px;margin-top:10px}
-.g-hint{position:absolute;right:clamp(16px,3.9vw,56px);bottom:48px;font-family:"DM Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:8px}
+.g-hint{cursor:pointer;position:absolute;right:clamp(16px,3.9vw,56px);bottom:48px;font-family:"DM Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:8px}
 .g-hint span{background:var(--paper);border:1.5px solid var(--ink);border-radius:2px;padding:5px 10px}
 .g-hint i{width:2px;height:44px;background:linear-gradient(var(--ink),transparent);animation:drip 1.6s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(.2);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);opacity:0}}
 
 /* 2. 지도 */
-#map{position:relative;height:330vh}
+#map{position:relative;height:140vh}
 .m-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .m-view{position:absolute;left:0;right:0;top:var(--hd);bottom:0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
 .m-frame{position:relative;flex:none;width:min(100%,(100vh - var(--hd) - 24px)*2);aspect-ratio:2/1;transform-origin:94% 22%;will-change:transform}
@@ -189,7 +189,8 @@ dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1)}
   .m-copy h2{font-size:24px;margin:6px 0}
   .m-copy p{font-size:13px}
   .m-copy .m-day{margin-top:8px}
-  .m-view{top:auto;bottom:0;height:58vh;height:58svh;justify-content:flex-start}
+  .m-view{top:auto;bottom:0;height:58vh;height:58svh;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .m-view::-webkit-scrollbar{display:none}
   .m-frame{width:auto;height:100%}
   .stamp{width:7.4%}
   .stamp .lb{margin-top:8px;font-size:11px;padding:1px 6px}
@@ -244,7 +245,7 @@ dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1)}
       <p>두 시간 이십 분 뒤, 처음 보는 도시.</p>
       <img src="assets/img/icons/02-flight.webp" alt="">
     </div></div>
-    <div class="g-hint" id="hint" aria-hidden="true"><span>아래로 내려 이륙</span><i></i></div>
+    <div class="g-hint" id="hint" aria-hidden="true" title="이륙"><span>아래로 내려 이륙</span><i></i></div>
   </div>
 </section>
 
@@ -389,48 +390,46 @@ function openSheet(p){
 document.getElementById('shClose').addEventListener('click',()=>sheet.close());
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
 
-/* 스크롤 연출 */
+/* 연출: 스크롤은 방아쇠만 당기고, 장면은 시간대로 끝까지 재생 */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hd=document.getElementById('hd'), gate=document.getElementById('gate'), mapS=document.getElementById('map');
+const hd=document.getElementById('hd'), gate=document.getElementById('gate'), mapS=document.getElementById('map'), mView=document.querySelector('.m-view');
 const bg=document.querySelector('.g-bg img'), gCopy=document.getElementById('gCopy'), stub=document.getElementById('stub'), cruise=document.getElementById('cruise'), crIn=document.getElementById('crIn'), km=document.getElementById('km'), hint=document.getElementById('hint');
 const plane=document.getElementById('plane'), trail=document.getElementById('trail'), trailMask=document.getElementById('trailMask'), fly=document.getElementById('gFly');
 const mKick=document.getElementById('mKick'), mDay=document.querySelector('#mDay span');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), seg=(p,a,b)=>cl((p-a)/(b-a)), ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const isMob=()=>innerWidth<=760;
 let TL=0;
 function layoutFlight(){
   const W=innerWidth,H=innerHeight; fly.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const mob=W<=760, sx=mob?W*.18:W*.32, sy=H*(mob?.62:.68);
+  const mob=isMob(), sx=mob?W*.18:W*.32, sy=H*(mob?.62:.68);
   const d=`M${sx} ${sy} C ${W*.55} ${H*.66}, ${W*.78} ${H*.3}, ${W*1.12} ${-H*.12}`;
   trail.setAttribute('d',d); trailMask.setAttribute('d',d);
   TL=trail.getTotalLength(); trailMask.setAttribute('stroke-dasharray',`0 ${TL+20}`);
 }
-const progress=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
-const order=P.map(p=>p.id);
-const T0=.2,TS=.068;
-let lastFocus=.94, focusTarget=.94;
 document.getElementById('nStamp').textContent=0;
+const T0=.2,TS=.068;
+let lastFocus=P[0].x;
 function frameScene(p){
-  const mob=innerWidth<=760;
-  const land=ease(seg(p,0,T0));
   const shown=P.filter((x,i)=>RM||p>=T0+i*TS);
   P.forEach((x,i)=>{const on=RM||p>=T0+i*TS; x.el.classList.toggle('on',on); x.el.tabIndex=on?0:-1; x.dot.classList.toggle('on',on||(i===0&&p>.02)); x.line.classList.toggle('on',on); x.dot.classList.remove('now');});
   const cur=shown[shown.length-1]||P[0];
-  if(!RM)cur.dot.classList.add('now');
+  if(!RM&&p<1)cur.dot.classList.add('now');
   const D=DAYS.find(x=>x.d===(p>.93?5:cur.d));
   mDay.textContent=p>.93?'DAY 5 · 12.20 일 · 다시 나리타로':`DAY ${D.d} · ${D.date} ${D.dow}`;
   mKick.textContent=p<T0?'Landing · NRT 19:00':(p>.93?'Back home · NRT 12:50':'Day by day');
   if(RM){frame.style.transform='';return}
-  const s=1+1.3*(1-land);
-  frame.style.transformOrigin=`${P[0].x*100}% ${P[0].y*100}%`;
-  let tx=0;
-  if(mob){
-    const fw=frame.offsetWidth, vw=innerWidth;
-    const mid=x=>(x.x+x.s[0])/2;
-    focusTarget=p<T0?P[0].x:(p>.93?mid(P[0]):mid(cur));
-    lastFocus+=(focusTarget-lastFocus)*.14;
-    tx=cl(vw/2-lastFocus*fw, vw-fw, 0);
+  const mid=x=>(x.x+x.s[0])/2;
+  if(isMob()){
+    frame.style.transform='';
+    const target=p<T0?P[0].x:(p>.93?mid(P[0]):mid(cur));
+    lastFocus+=(target-lastFocus)*.12;
+    const fw=frame.offsetWidth, vw=mView.clientWidth;
+    mView.scrollLeft=cl(lastFocus*fw-vw/2,0,fw-vw);
+    return;
   }
-  frame.style.transform=`translate3d(${tx}px,0,0) scale(${s})`;
+  const land=ease(seg(p,0,T0));
+  frame.style.transformOrigin=`${P[0].x*100}% ${P[0].y*100}%`;
+  frame.style.transform=`scale(${1+1.3*(1-land)})`;
 }
 function gateScene(p){
   if(RM)return;
@@ -447,18 +446,44 @@ function gateScene(p){
   crIn.style.transform=`translateY(${20*(1-seg(p,.62,.75))}px)`;
   km.textContent=Math.round(1258*ease(seg(p,.64,.96))).toLocaleString('en-US');
 }
+/* 시간 재생기: dur(ms) 동안 render(0→1) */
+function play(dur,render,done){
+  const t0=performance.now(); let id=0, live=true;
+  const step=now=>{ if(!live)return; const p=Math.min(1,(now-t0)/dur); render(p); if(p<1)id=requestAnimationFrame(step); else{live=false; done&&done();} };
+  id=requestAnimationFrame(step);
+  return ()=>{live=false; cancelAnimationFrame(id)};
+}
+const GATE_MS=3600, MAP_MS=3400;
+let gState='armed', mState='armed', stopG=null, stopM=null;
+window.FTV.state=()=>({gate:gState,map:mState});
+function resetGate(){ stopG&&stopG(); gState='armed'; gateScene(0); }
+function resetMap(){ stopM&&stopM(); mState='armed'; lastFocus=P[0].x; frameScene(0); }
+function fireGate(){
+  if(gState!=='armed'||RM)return; gState='playing';
+  stopG=play(GATE_MS,gateScene,()=>{
+    gState='done';
+    const y=scrollY, mt=mapS.offsetTop;
+    if(y<8){resetGate();resetMap();}
+    else if(y<mt-innerHeight*.25) scrollTo({top:mt,behavior:'smooth'});
+  });
+}
+function fireMap(){ if(mState!=='armed'||RM)return; mState='playing'; stopM=play(MAP_MS,frameScene,()=>{mState='done'}); }
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fireMap()}),{threshold:.55}).observe(mapS);
+hint.addEventListener('click',fireGate);
 function tick(){
   ticking=false;
-  const gp=progress(gate), mp=progress(mapS);
-  gateScene(gp); frameScene(mp);
+  const y=scrollY;
+  if(y>gate.offsetTop+innerHeight*.04) fireGate();
+  if(y<8&&gState==='done'){resetGate();resetMap();}
   hd.classList.toggle('solid', gate.getBoundingClientRect().bottom<innerHeight*.9);
-  if(!RM&&innerWidth<=760&&Math.abs(focusTarget-lastFocus)>.002)onScroll();
 }
 let ticking=false;
 const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(tick)}};
 addEventListener('scroll',onScroll,{passive:true});
-addEventListener('resize',()=>{layoutFlight();onScroll()});
-layoutFlight(); tick();
+addEventListener('resize',()=>{layoutFlight(); if(gState==='done')gateScene(1); if(mState==='done')frameScene(1);});
+layoutFlight();
+if(RM){frameScene(1)}else{gateScene(0);frameScene(0)}
+tick();
 })();
 </script>
 </body>
