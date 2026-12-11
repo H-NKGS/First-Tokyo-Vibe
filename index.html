@@ -94,11 +94,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* 생성 지도를 실제 지형에 맞춘 보정값(물 영역 IoU 0.763→0.86) */
 .m-frame>img{position:absolute;inset:0;width:100%;height:100%}
 .m-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 1px var(--paper)) drop-shadow(0 0 1px var(--paper))}
-.m-lines line{stroke:var(--shu);stroke-width:2;stroke-dasharray:4 4;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .35s}
+.m-lines line{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 4;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .35s}
 .m-lines line.on{opacity:1}
-.dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--shu);box-shadow:0 0 0 3px var(--paper);opacity:0;transition:opacity .3s}
+.dot{--d:clamp(14px,1.25vw,20px);position:absolute;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;background:var(--shu);box-shadow:0 0 0 2.5px var(--ink),0 0 0 5.5px var(--paper);opacity:0;transform:scale(.3);transition:opacity .2s,transform .45s cubic-bezier(.2,1.6,.4,1);z-index:1}
+.dot.on{transform:none}
 .dot.on{opacity:1}
-.dot.now:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--shu);animation:ping 1.4s ease-out infinite}
+.dot.now:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--shu);animation:ping 1.4s ease-out infinite}
 @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
 .stamp{position:absolute;width:6.8%;transform:translate(-50%,-50%) scale(1.8) rotate(-16deg);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,1.5,.35,1),opacity .18s;display:flex;flex-direction:column;align-items:center;z-index:2}
 .stamp.on{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1;pointer-events:auto}
@@ -252,13 +253,13 @@ dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1)}
 <section id="map" aria-label="지도: 다섯 날, 열 개의 도장">
   <div class="m-stick">
     <div class="m-view"><div class="m-frame" id="frame">
-      <img src="assets/img/map.webp" width="2400" height="1200" alt="실제 도쿄 지형(도쿄만, 매립지, 강)과 실제 도로망을 리소 인쇄풍으로 그린 지도" loading="lazy">
+      <img src="assets/img/map.webp" width="2400" height="1200" alt="실제 도쿄만과 큰 강, 고속도로만 남겨 리소 인쇄풍으로 찍은 지도" loading="lazy">
       <svg class="m-lines" id="lines" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div></div>
     <div class="m-copy">
       <p class="kick" id="mKick">Landing · NRT 19:00</p>
       <h2>다섯 날,<br>열 개의 도장.</h2>
-      <p>실제 도쿄 지형과 도로를 리소 인쇄처럼 찍었어요. 빨간 점이 실제 위치예요. 도장을 누르면 그날 이야기가 열려요.</p>
+      <p>실제 도쿄만과 큰 강, 고속도로만 남겨 리소 인쇄처럼 찍었어요. 빨간 점이 실제 위치예요. 도장을 누르면 그날 이야기가 열려요.</p>
       <div class="m-day" id="mDay"><i></i><span>DAY 1 · 12.16 수</span></div>
     </div>
     <p class="m-credit">지형·도로 © OpenStreetMap 기여자</p>
@@ -293,7 +294,7 @@ dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1)}
 
 <footer>
   <b>First Tokyo Vibe</b> · 2026.12.16 ~ 12.20 혼자 떠난 첫 도쿄.<br>
-  지도: © OpenStreetMap 기여자(ODbL), OpenMapTiles·OpenFreeMap. 지형은 다시 그리고, 도로는 실제 데이터 그대로 · 일러스트: ChatGPT로 생성 · 서체: Jost, DM Mono, Pretendard(OFL)<br>
+  지도: © OpenStreetMap 기여자(ODbL), OpenMapTiles·OpenFreeMap 데이터를 직접 렌더 · 일러스트: ChatGPT로 생성 · 서체: Jost, DM Mono, Pretendard(OFL)<br>
   원본 사진과 녹음은 올리지 않아요. 숙소 위치는 다녀와서 공개해요. · <a href="https://github.com/H-NKGS/First-Tokyo-Vibe">GitHub</a>
 </footer>
 
