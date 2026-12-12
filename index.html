@@ -191,7 +191,7 @@ footer{padding:40px clamp(16px,3.9vw,56px) 56px;font-size:12px;color:var(--muted
 footer b{color:var(--ink)}
 
 /* 하루 장면 */
-dialog{margin:auto;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:0;overflow:auto}
+dialog{margin:auto;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink);width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:0;overflow:auto}
 dialog::backdrop{background:rgba(42,38,38,.55)}
 dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1)}
 @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
@@ -202,6 +202,34 @@ dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1)}
 .sh-top .ja{font-size:14px;color:var(--muted)}
 .sh-top p{font-size:15px;margin-top:8px}
 .sh-body{padding:18px 26px 24px}
+/* 장소 카드: 로드뷰(구글 공식 임베드), 메뉴판(사진 속 메뉴를 글자로), 구글 리뷰 */
+.pcs-hd{font-size:18px;margin:6px 0 4px}
+.pc{padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.pc h4{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin:4px 0 12px}
+.pc h4 .ja{display:block;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
+.rv{position:relative;aspect-ratio:16/10;background:var(--paper-2);border-radius:3px;overflow:hidden}
+.rv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rv>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+.rv-cap{font-size:12px;color:var(--muted);margin-top:6px}
+.pc .g{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:14px 0 6px;font-size:14px}
+.pc .g b{font-family:"DM Mono",monospace;font-size:15px}
+.pc .g small{color:var(--muted);font-size:12px}
+.pc .g .kw{flex-basis:100%;font-size:14px}
+#shTitle:focus{outline:none}
+.pc .tips{margin:10px 0 0 18px;font-size:14.5px;line-height:1.6}
+.menu{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+.menu caption{text-align:left;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);padding-bottom:6px}
+.menu td{padding:7px 0;border-top:1px dotted var(--line);vertical-align:top}
+.menu td:first-child{font-weight:700;padding-right:10px}
+.menu td:first-child small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.menu td:last-child{text-align:right;font-family:"DM Mono",monospace;font-size:13px;white-space:nowrap;padding-left:8px}
+.pc .src{font-size:12px;color:var(--muted);margin-top:6px}
+.say{margin-top:16px;background:#FBF8F1;border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:3px;padding:10px 12px}
+.say b{display:block;font-size:18px;font-weight:700;line-height:1.45}
+.say small{font-size:12.5px;color:var(--muted)}
+.pc .gm{display:inline-block;margin-top:14px;font-size:14px;font-weight:700}
+.day-go{align-self:flex-start;margin:2px 0 0;font-size:14px;font-weight:700;padding:4px 0;border-bottom:1.5px solid var(--ink)}
+.day-go:hover{color:var(--shu-ink);border-color:var(--shu-ink)}
 .sh-close{position:absolute;right:12px;top:18px;width:36px;height:36px;border:1px solid var(--line);border-radius:2px;background:var(--paper);font-size:18px;line-height:1}
 
 @media (min-width:1280px) and (min-height:800px){.tk-stack{zoom:1.12}}
@@ -396,6 +424,7 @@ dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1)}
 <footer>
   <b>First Tokyo Vibe</b> · 2026.12.16 ~ 12.20 혼자 떠난 첫 도쿄.<br>
   지도: © OpenStreetMap 기여자(ODbL), OpenMapTiles·OpenFreeMap 데이터를 직접 렌더 · 일러스트: ChatGPT로 생성 · 서체: Jost, DM Mono, Pretendard(OFL)<br>
+  로드뷰: Google 스트리트 뷰 임베드 · 메뉴판: 사진 속 메뉴를 글자로 옮기고 출처를 적었어요(남의 사진은 올리지 않아요) · 리뷰 수치: 구글 지도, 12월 12일 기준<br>
   원본 사진과 녹음은 올리지 않아요. 숙소 위치는 다녀와서 공개해요. · <a href="https://github.com/H-NKGS/First-Tokyo-Vibe">GitHub</a>
 </footer>
 
@@ -472,6 +501,7 @@ P.forEach((p,i)=>{
 });
 
 /* 다섯 날 */
+const PL=[{"id":"abura","at":"shinjuku","d":1,"tm":"저녁","ko":"아부라소바 니시신주쿠구미","ja":"東京油組総本店 西新宿組","q":"東京油組総本店 西新宿組","g":["4.3","1,429"],"kw":["양파","식초","라유"],"sv":["rtAvsQ7_5Ce5KkFqynf13Q",35.6893512,139.6967031,326,0],"tip":["들어가면 식권 자판기에서 표부터 사요","식초와 라유를 두세 바퀴 둘러 비벼 먹어요"],"menu":{"src":"식권 자판기 사진(블로그 ラーメン食べたら書くブログ)","rows":[["油そば 並盛·大盛·W盛","아부라소바 보통·곱빼기·두 배, 같은 값","¥780"],["辛味噌油そば","매운 된장 아부라소바","¥860"],["スペシャルトッピングA","인기 1위: 파·참깨, 반숙 달걀","+¥180"],["スペシャルトッピングB","차슈 2장, 파·참깨, 반숙 달걀","+¥340"],["ビール(小瓶)","병맥주 작은 것","¥380"]]},"say":["おすすめの食べ方を教えてください","추천하는 먹는 법 알려 주세요"]},{"id":"yamamoto","at":"jiyu","d":2,"tm":"점심","ko":"야마모토 햄버그","ja":"山本のハンバーグ 自由が丘","q":"山本のハンバーグ 自由が丘","g":["4.3","744"],"kw":["야채주스","된장국","데미글라스"],"sv":["3Cin7tgDZQGX2JsSgIAp8A",35.6080789,139.6707164,283,0],"tip":["신주쿠에서 시부야 거쳐 도큐 도요코선 자유가오카까지 약 25분","세트는 밥, 된장국, 작은 야채주스가 같이 나와요"],"menu":{"src":"메뉴판 사진(블로그 b's mono-log)","rows":[["山本のハンバーグ","명물: 고르곤졸라·버섯 크림소스를 고기 안에","세트 ¥1,980"],["ガーリックハンバーグ","마늘 햄버그","세트 ¥1,450"],["胡麻ゆずポン酢ハンバーグ","참깨 유자 폰즈","세트 ¥1,450"],["鬼おろしポン酢ハンバーグ","굵게 간 무와 폰즈","세트 ¥1,450"],["チーズハンバーグ","치즈 햄버그","세트 ¥1,770"]],"note":"단품은 세트보다 ¥300 싸요"},"say":["山本のハンバーグをセットでください","야마모토 햄버그 세트로 주세요"]},{"id":"vw","at":"vw","d":2,"tm":"오후 13~16시","ko":"폭스바겐 세타가야","ja":"フォルクスワーゲン世田谷","q":"Volkswagen世田谷 尾山台3-5-2","g":["3.8","109"],"kw":["정비","신차","차량 검사"],"sv":["6CwTdm-ahpuokw9j9A6QhQ",35.602988,139.6552131,38,0],"tip":["간파치 도로변의 유리 전시장","자유가오카에서 오이마치선 두 정거장, 오야마다이역에서 걸어서 10분","10~18시, 화·수요일 휴무"],"say":["見学だけでも大丈夫ですか？","구경만 해도 괜찮을까요?"]},{"id":"midori","at":"ginza","d":2,"tm":"저녁","ko":"스시노미도리 긴자점","ja":"梅丘寿司の美登利総本店 銀座店","q":"梅丘寿司の美登利総本店 銀座店","g":["4.2","5,828"],"kw":["줄 서기","게 된장","번호표","가성비"],"sv":["DZzcXiE1Rf7R3SweMDns4g",35.6704365,139.7596237,84,0],"tip":["줄이 길어요. 번호표를 받고 기다리는 곳이라 일찍 가기","오야마다이에서 자유가오카, 나카메구로 거쳐 히비야선 긴자까지 약 40분"],"menu":{"src":"평일 점심 메뉴판 사진(블로그 Cocoの銀座・新橋グルメ。)","rows":[["美登利ランチ","미도리 런치, 평일 16시까지","¥1,045"],["限定ランチ","한정 런치 하루 50개, 16시까지","¥1,980"],["穴子 / 光り物三貫","장어 또는 등 푸른 생선 세 점 추가","+¥330"],["ランチ 生ビール小","점심 생맥주 작은 잔","¥330"]],"note":"세금 포함 가격. 저녁은 단품·세트라 가격이 달라요"},"say":["一人です。どのくらい待ちますか？","한 명이에요. 얼마나 기다려요?"]},{"id":"highfive","at":"ginza","d":2,"tm":"밤 한 잔","ko":"바 하이파이브","ja":"BAR HIGH FIVE","q":"BAR HIGH FIVE 銀座","g":["4.2","841"],"kw":["증류주","자릿세","지하","스피크이지"],"sv":["DXwFQfwbyevxt7TwwNOyug",35.6716592,139.7628788,106,0],"tip":["17시 오픈, 일요일 휴무","메뉴판 없이 취향을 말하면 만들어 주는 곳","자릿세 ¥1,000에 칵테일 ¥1,600~2,500쯤(12월 11일 조사, 바뀔 수 있어요)"],"say":["さっぱりしたフルーティーなカクテルを、弱めでお願いします","상큼하고 과일 향 나는 칵테일, 약하게 부탁해요"]},{"id":"jindaiji","at":"jindaiji","d":3,"tm":"오전","ko":"진다이지","ja":"深大寺","q":"深大寺 調布市深大寺元町5-15-1","g":["4.3","8,978"],"kw":["국보","식물원","다루마"],"sv":["XtAsBBhTxoULJj6ZxXIcog",35.6672769,139.5501916,180,0],"tip":["게이오선 조후역에서 버스로 약 15분","비 오기 전에 바깥 구경부터"],"say":["写真を撮ってもいいですか？","사진 찍어도 돼요?"]},{"id":"yusui","at":"jindaiji","d":3,"tm":"점심","ko":"진다이지 소바 유스이","ja":"深大寺そば 湧水","q":"深大寺そば 湧水","g":["4.1","2,457"],"kw":["소바 양갱","테라스"],"sv":["BglGtcyug6fiJM4pX6tGQA",35.6675022,139.5469027,344,0],"tip":["진다이지 소바 대표 가게","곱빼기는 ¥200 더"],"menu":{"src":"가게 공식 메뉴판(湧水)","rows":[["湧水もりそば","유스이 모리소바, 구할 소바(추천)","¥850"],["湧水天もり","모리소바와 튀김(채소, 새우 한 마리)","¥1,700"],["もりそば","모리소바, 이팔 소바","¥800"],["ざるそば","김 올린 자루소바","¥900"],["天ざる","튀김 자루소바","¥1,750"],["かけ","따뜻한 국물 소바","¥850"],["そばようかん","소바 양갱 세 조각","¥360"]],"note":"세금 포함 가격"},"say":["湧水もりそばをください","유스이 모리소바 주세요"]},{"id":"saruta","at":"jindaiji","d":3,"tm":"오후, 비 오면 쉬기","ko":"사루타히코 커피 조후 배전소","ja":"猿田彦珈琲 調布焙煎ホール","q":"猿田彦珈琲 調布焙煎ホール","g":["4.1","887"],"kw":["좌석","분위기","커피 향"],"sv":["XsJHUzbLCjyoh8GC8r4cGQ",35.6527713,139.5417176,221,0],"tip":["조후역 바로 앞 트리엘 조후","넓은 로스터리 카페라 비 오면 여기서 쉬기"],"menu":{"src":"메뉴판 사진(食べログ)","rows":[["大吉ブレンド","다이키치 블렌드, 핸드드립","¥480"],["猿田彦フレンチ","사루타히코 프렌치, 핸드드립","¥480"],["リトル調布","리틀 조후, 핸드드립","¥510"],["すぐ出るドリップコーヒー","바로 나오는 드립 S / T","¥340 / ¥390"],["水出しアイスコーヒー","콜드브루 S / T","¥380 / ¥430"],["コーヒーフロート","커피 플로트","¥580"]]},"say":["大吉ブレンドをホットでお願いします","다이키치 블렌드 따뜻한 걸로요"]},{"id":"yumori","at":"yumori","d":3,"tm":"해 질 녘","ko":"온천 유모리노사토","ja":"深大寺天然温泉 湯守の里","q":"調布 深大寺天然温泉 湯守の里","g":["4.0","2,980"],"kw":["암반욕","셔틀버스","슈퍼 목욕탕"],"sv":["gF-6ytgmZWIUg2Hh9FGEqA",35.6639572,139.5485234,9,0],"tip":["10~22시, 조후역 북쪽에서 무료 셔틀(막차 21:45)","검은 온천(구로유), 문신은 입장 불가"],"menu":{"src":"가게 공식 요금표(湯守の里, 2023년 9월 개정)","rows":[["一般 大人","시간 제한 없음, 어른","¥1,080"],["カラスの行水","60분 이내","¥900"],["ナイトカラス","밤 9~10시","¥600"],["レンタルタオルセット","수건 대·소 대여","¥350"],["レンタル館内着","관내복 대여","¥350"]],"note":"토·일·공휴일은 ¥100 더"},"say":["大人一人です。タオルセットもお願いします","어른 한 명이요. 수건 세트도 주세요"]},{"id":"goldengai","at":"gg","d":3,"tm":"밤 10시 반","ko":"신주쿠 골든가이","ja":"新宿ゴールデン街","q":"Shinjuku Golden Gai","g":["4.3","13,395"],"kw":[],"sv":["CIHM0ogKEICAgIC4qrCcxAE",35.6941118,139.7047611,320,0],"tip":["자릿세 없는 곳: 에이스 바, ZEAMI, 원 코인 바 챔피언","한 곳에 ¥1,500~2,000쯤"],"menu":{"src":"원 코인 바 메뉴판 사진(블로그 天上天下酒場独尊)","rows":[["ALL DRINKS","모든 술·음료, 자릿세·세금 없음","¥500"],["COCKTAILS","진·카시스·보드카·럼·캄파리·데킬라 베이스","¥500"],["SUNTORY PREMIUM MALT'S","생맥주","¥500"]]},"say":["一人です。入れますか？ 席料はありますか？","한 명인데 들어가도 돼요? 자릿세 있어요?"]},{"id":"ameyoko","at":"ueno","d":4,"tm":"오전","ko":"우에노 아메요코 상점가","ja":"アメ横商店街","q":"アメ横 上野 商店街 Ameyoko Shopping District","g":["4.3","12,963"],"kw":["케밥","간식","생선 가게","건어물"],"sv":["CIHM0ogKEICAgID21s6aaw",35.7100682,139.7746009,347,12],"tip":["시장 골목 구경과 길거리 음식"],"say":["これはいくらですか？","이거 얼마예요?"]},{"id":"yodobashi","at":"akiba","d":4,"tm":"오후","ko":"요도바시 아키바","ja":"ヨドバシAkiba","q":"ヨドバシAkiba","g":["4.2","27,210"],"kw":["장난감","면세","프라모델"],"sv":["DBk6ywS8o-hI3jBvADd4Rg",35.6987288,139.7737647,77,8],"tip":["애플 매장에서 맥미니 구경","면세는 여권을 꼭 챙기기"],"say":["免税できますか？","면세 되나요?"]},{"id":"ohno","at":"akiba","d":4,"tm":"저녁","ko":"로스트비프 오노 아키하바라점","ja":"ローストビーフ大野 秋葉原店","q":"ローストビーフ大野 秋葉原店","g":["4.6","6,500"],"kw":["흑모 와규","노른자","크림치즈","겨자무"],"sv":["SMbV7MffgQhMK5DQstH4_A",35.698488,139.7705798,156,0],"tip":["밥 양은 L(350g)까지 무료","정식에 소꼬리 수프와 양념이 나오고 두 번까지 리필"],"menu":{"src":"메뉴판 사진(食べログ)","rows":[["ローストビーフ丼定食","로스트비프 덮밥 정식 M / L / XL","¥1,410 / ¥1,905 / ¥2,400"],["黒毛和牛ローストビーフ丼定食","흑모 와규 덮밥 정식 M / L / XL","¥2,200 / ¥3,190 / ¥4,070"],["ソース","샬리아핀(양파 간장), 산와사비, 둘 다(+¥150)",""],["生ビール","생맥주 프리미엄 몰츠","¥600"]]},"say":["ローストビーフ丼のMを、シャリアピンソースでお願いします","로스트비프 덮밥 M, 샬리아핀 소스로요"]}];
 const dl=document.getElementById('dayList');
 DAYS.forEach(D=>{
   const past=ST.mode==='after'||(ST.mode==='during'&&ST.day>D.d), today=ST.mode==='during'&&ST.day===D.d, first=ST.mode==='before'&&D.d===1;
@@ -481,6 +511,7 @@ DAYS.forEach(D=>{
    <h3>${D.t}</h3>
    <div class="icons">${D.ic.map(i=>`<img src="assets/img/icons/${i}.webp" alt="" width="256" height="256" loading="lazy">`).join('')}</div>
    <ul>${D.it.map(x=>`<li>${x}</li>`).join('')}</ul>
+   ${PL.some(x=>x.d===D.d)?`<button class="day-go" data-d="${D.d}">로드뷰·메뉴판 ${PL.filter(x=>x.d===D.d).length}곳 보기 →</button>`:''}
    <p class="wx">☂ ${D.wx}<small>12월 11일 예보</small></p>
    <div class="photo">${past?'사진 정리 중':'다녀오면 여기에 직접 찍은 사진이 붙어요'}</div>
   </article>`);
@@ -490,13 +521,42 @@ document.querySelectorAll('.day').forEach((el,i)=>{el.style.transitionDelay=(i*7
 
 /* 하루 장면 */
 const sheet=document.getElementById('sheet'), shIn=document.getElementById('shIn');
-function openSheet(p){
-  const D=DAYS.find(x=>x.d===p.d);
-  shIn.innerHTML=`<div class="sh-top"><img src="assets/img/icons/${p.ic}.webp" alt=""><div><p class="kick">DAY ${D.d} · ${D.date} ${D.dow}</p><h3 id="shTitle">${p.ko} <span class="ja">${p.ja}</span></h3><p>${p.n}</p></div></div>
-   <div class="sh-body"><p class="kick" style="color:var(--muted)">그날의 표</p><h4 style="font-size:18px;margin:6px 0 12px">${D.t}</h4>
-   <div class="day in plain"><ul>${D.it.map(x=>`<li>${x}</li>`).join('')}</ul><p class="wx">☂ ${D.wx}<small>12월 11일 예보</small></p><div class="photo">다녀오면 여기에 직접 찍은 사진이 붙어요</div></div></div>`;
-  sheet.showModal();
+const SVU=v=>`https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1s${v[0]}!2m2!1d${v[1]}!2d${v[2]}!3f${v[3]}!4f${v[4]}!5f0.78`;
+const GMU=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+function placeCard(x){
+  const D=DAYS.find(d=>d.d===x.d), m=x.menu;
+  return `<article class="pc" id="pc-${x.id}"><p class="kick">DAY ${D.d} · ${D.date} ${D.dow} · ${x.tm}</p>
+   <h4>${x.ko}<span class="ja" lang="ja">${x.ja}</span></h4>
+   <div class="rv" data-src="${SVU(x.sv)}" data-t="${x.ko}"><span>로드뷰 불러오는 중</span></div>
+   <p class="rv-cap">로드뷰 · Google 스트리트 뷰. 끌어서 둘러볼 수 있어요.</p>
+   <p class="g"><b>★ ${x.g[0]}</b><span>구글 리뷰 ${x.g[1]}개</span><small>12월 12일 기준</small>${x.kw.length?`<span class="kw">리뷰에 자주 나온 말: ${x.kw.join(', ')}</span>`:''}</p>
+   <ul class="tips">${x.tip.map(t=>`<li>${t}</li>`).join('')}</ul>
+   ${m?`<table class="menu"><caption>메뉴판 · 사진 속 메뉴를 글자로 옮겼어요</caption>${m.rows.map(r=>`<tr><td><span lang="ja">${r[0]}</span><small>${r[1]}</small></td><td>${r[2]}</td></tr>`).join('')}</table>
+   <p class="src">${m.note?m.note+'. ':''}출처: ${m.src}. 가격은 바뀌었을 수 있어요.</p>`:''}
+   <div class="say"><b lang="ja">${x.say[0]}</b><small>${x.say[1]} · 화면을 보여 주세요</small></div>
+   <a class="gm" href="${GMU(x.q)}" target="_blank" rel="noopener">구글 지도에서 길찾기·사진·리뷰 →</a></article>`;
 }
+let rvIO=null;
+function wireRV(){
+  rvIO&&rvIO.disconnect();
+  rvIO=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting)return; const el=e.target; rvIO.unobserve(el);
+    el.innerHTML=`<iframe src="${el.dataset.src}" title="${el.dataset.t} 로드뷰" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`; }),{root:sheet,rootMargin:'400px 0px'});
+  shIn.querySelectorAll('.rv[data-src]').forEach(el=>rvIO.observe(el));
+}
+function openSheet(p){
+  const D=DAYS.find(x=>x.d===p.d), ps=PL.filter(x=>x.at===p.id);
+  shIn.innerHTML=`<div class="sh-top"><img src="assets/img/icons/${p.ic}.webp" alt=""><div><p class="kick">DAY ${D.d} · ${D.date} ${D.dow}</p><h3 id="shTitle" tabindex="-1" autofocus>${p.ko} <span class="ja">${p.ja}</span></h3><p>${p.n}</p></div></div>
+   <div class="sh-body">${ps.length?`<p class="kick" style="color:var(--muted)">이 동네에서 가는 곳</p>${ps.map(placeCard).join('')}<div style="height:22px"></div>`:''}<p class="kick" style="color:var(--muted)">그날의 표</p><h4 style="font-size:18px;margin:6px 0 12px">${D.t}</h4>
+   <div class="day in plain"><ul>${D.it.map(x=>`<li>${x}</li>`).join('')}</ul><p class="wx">☂ ${D.wx}<small>12월 11일 예보</small></p><div class="photo">다녀오면 여기에 직접 찍은 사진이 붙어요</div></div></div>`;
+  sheet.showModal(); sheet.scrollTop=0; wireRV();
+}
+function openDay(d){
+  const D=DAYS.find(x=>x.d===d), ps=PL.filter(x=>x.d===d);
+  shIn.innerHTML=`<div class="sh-top"><img src="assets/img/icons/${D.ic[0]}.webp" alt=""><div><p class="kick">DAY ${D.d} · ${D.date} ${D.dow}</p><h3 id="shTitle" tabindex="-1" autofocus>${D.t}</h3><p>로드뷰, 메뉴판, 구글 리뷰. 장소 ${ps.length}곳.</p></div></div>
+   <div class="sh-body">${ps.map(placeCard).join('')}</div>`;
+  sheet.showModal(); sheet.scrollTop=0; wireRV();
+}
+dl.addEventListener('click',e=>{const b=e.target.closest('.day-go'); if(b) openDay(+b.dataset.d);});
 document.getElementById('shClose').addEventListener('click',()=>sheet.close());
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
 
